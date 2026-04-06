@@ -1,0 +1,166 @@
+/* ------------------ RESET ------------------ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* ------------------ FULL BACKGROUND IMAGE ------------------ */
+body {
+    min-height: 100vh;
+    background:
+        url("/static/image2.jpg")
+        no-repeat center center / cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.record-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.btn.secondary {
+    background: linear-gradient(135deg, #0ea5e9, #22c55e);
+}
+/* ------------------ RECORD CONTROLS ------------------ */
+.record-controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 18px 0;
+}
+
+/* Secondary buttons (Record / Stop) */
+.btn.secondary {
+    padding: 12px 26px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #22c55e, #0ea5e9);
+    color: #fff;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Hover effect */
+.btn.secondary:hover {
+    opacity: 0.9;
+}
+.error {
+    color: #f87171;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+/* Dark overlay */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35);
+    z-index: 0;
+}
+
+/* ------------------ CONTAINER ------------------ */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    padding: 20px;
+}
+
+/* ------------------ GLASS CARD ------------------ */
+.card {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    border-radius: 24px;
+    padding: 36px 32px;
+    text-align: center;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.6);
+    animation: fadeIn 0.6s ease;
+}
+
+/* ------------------ TEXT ------------------ */
+h1 {
+    color: #ffffff;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #d1d5db;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* ------------------ FILE INPUT ------------------ */
+.file-input {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: white;
+    cursor: pointer;
+    margin-bottom: 22px;
+    font-weight: 500;
+}
+
+.file-input input {
+    display: none;
+}
+
+/* ------------------ BUTTON ------------------ */
+.btn {
+    padding: 14px 42px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+    color: #fff;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* ------------------ RESULT ------------------ */
+#result {
+    margin-top: 26px;
+    font-size: 16px;
+    color: #e5e7eb;
+}
+
+.real {
+    color: #22c55e;
+    font-weight: 600;
+}
+
+.fake {
+    color: #ef4444;
+    font-weight: 600;
+}
+
+.confidence {
+    margin-top: 10px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    font-size: 13px;
+}
+
+/* ------------------ ANIMATION ------------------ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ------------------ MOBILE ------------------ */
+@media (max-width: 480px) {
+    h1 { font-size: 22px; }
+}

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deep Fake Voice Detection</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>DEEP FAKE<br>VOICE DETECTION</h1>
+        <p class="subtitle">Upload or record your audio to detect fake voices</p>
+
+        <p id="error-msg" class="error"></p>
+
+        <!-- FORM -->
+        <form id="audioForm" method="POST" action="/predict" enctype="multipart/form-data">
+
+            <!-- Upload -->
+            <label class="file-input">
+                Choose File
+                <input type="file" id="audioFile" name="audio" accept="audio/*">
+            </label>
+
+            <!-- Record Controls -->
+            <div class="record-controls">
+                <button type="button" class="btn secondary" onclick="startRecording()">🎙️ Record</button>
+                <button type="button" class="btn secondary" onclick="stopRecording()">⏹️ Stop</button>
+            </div>
+
+            <!-- Audio Preview -->
+            <audio id="player" controls style="width:100%; margin-top:10px;"></audio>
+
+            <button type="submit" class="btn">Detect</button>
+        </form>
+
+        <!-- RESULT -->
+        {% if prediction %}
+        <div id="result">
+            <p>
+                This is a
+                <span class="{{ 'fake' if prediction == 'Fake Audio' else 'real' }}">
+                    {{ prediction }}
+                </span>
+                with <b>{{ confidence }}%</b> confidence
+            </p>
+
+            <div class="confidence">
+                Confidence: {{ confidence }}%
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- VALIDATION + RECORDING SCRIPT -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
